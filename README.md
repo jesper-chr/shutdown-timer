@@ -1,14 +1,28 @@
 # Shutdown Timer
 
-A small Windows app that shuts your PC down after a set time, for people who fall asleep with it running.
+A small Windows and Linux app that shuts your PC down after a set time, for people who fall asleep with it running.
 
 <img src="screenshot.png" width="324" alt="Timer showing 5:00 until shutdown, with buttons to extend by 15 minutes, 30 minutes or 1 hour, or to cancel">
 
 ## Download
 
+### Windows
+
 **[Download ShutdownTimer.exe](https://github.com/jesper-chr/shutdown-timer/releases/latest/download/ShutdownTimer.exe)**, then double-click it. There is nothing to install. It is made for Windows 10 and 11.
 
 The app is not code-signed, so Windows may say "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**.
+
+### Linux
+
+**Ubuntu, Debian, Mint:** [download shutdown-timer.deb](https://github.com/jesper-chr/shutdown-timer/releases/latest/download/shutdown-timer.deb), then install it. Shutdown Timer then appears in your app menu.
+
+```
+sudo apt install ./shutdown-timer.deb
+```
+
+**Other distributions:** [download shutdown_timer.py](https://github.com/jesper-chr/shutdown-timer/releases/latest/download/shutdown_timer.py) and run `python3 shutdown_timer.py`. It needs systemd, GTK 3, and PyGObject with cairo support.
+
+If the system refuses to shut down, for example during an update, the app tries again every minute.
 
 ## Use
 
@@ -22,8 +36,14 @@ Closing the window during a countdown only minimizes it. Only **Cancel shutdown*
 
 ## Build
 
+### Windows
+
 `./build.sh` builds the app from WSL with the C# compiler that comes with Windows. To run the tests, which never shut the PC down:
 
 ```
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File test.ps1
 ```
+
+### Linux
+
+`linux/build.sh 1.1.0` builds `shutdown-timer.deb` with that version number. `python3 linux/test.py` runs the tests, which never shut the PC down.

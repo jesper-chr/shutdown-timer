@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#34405A"/><stop offset="1" stop-color="#1B2230"/></linearGradient>
+  <rect x="8" y="8" width="240" height="240" rx="60" fill="url(#night)"/>
+  <path d="M70.2 85.7A78 78 0 1 0 185.8 85.7A62 62 0 1 1 70.2 85.7Z" fill="#F2C078"/>
+  <rect x="117" y="48" width="22" height="80" rx="11" fill="#F2C078"/>
+</svg>
