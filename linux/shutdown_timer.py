@@ -193,11 +193,12 @@ class ShutdownTimer(Gtk.Window):
         color("#232C3D")
         cr.arc(116, 116, 112, 0, 2 * math.pi)
         cr.fill_preserve()
-        color("#2C364A")
+        warning = 0 < self.seconds_left <= WARN_SECONDS
+        color("#57303B" if warning else "#2C364A")
         cr.set_line_width(8)
         cr.stroke()
         if self.seconds_left:
-            color("#F2C078")
+            color("#F26D6D" if warning else "#F2C078")
             cr.set_line_cap(1)  # cairo.LINE_CAP_ROUND
             top = -math.pi / 2
             cr.arc(116, 116, 112, top, top + 2 * math.pi * self.seconds_left / self.total_seconds)

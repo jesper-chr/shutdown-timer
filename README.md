@@ -2,7 +2,7 @@
 
 A small Windows and Linux app that shuts your PC down after a set time, for people who fall asleep with it running.
 
-<img src="screenshot.png" width="324" alt="Timer showing 5:00 until shutdown, with buttons to extend by 15 minutes, 30 minutes or 1 hour, or to cancel">
+<img src="screenshot.png" width="324" alt="Timer with a red dial showing 5:00 until shutdown, with buttons to extend by 15 minutes, 30 minutes or 1 hour, or to cancel">
 
 ## Download
 
@@ -27,7 +27,7 @@ If the system refuses to shut down, for example during an update, the app tries 
 ## Use
 
 1. Set the minutes and press **Start timer**.
-2. With 5 minutes left, the window appears on top of your other windows, without a sound.
+2. With 5 minutes left, the dial turns red and the window appears on top of your other windows, without a sound.
 3. Extend by 15 minutes, 30 minutes or 1 hour, or cancel. Do nothing and the PC shuts down.
 
 Closing the window during a countdown only minimizes it. Only **Cancel shutdown** stops the timer.

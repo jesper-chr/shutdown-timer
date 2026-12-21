@@ -4,6 +4,10 @@
         WindowStartupLocation="CenterScreen" Background="#1B2230" Foreground="#EEF1F6"
         FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="15" UseLayoutRounding="True">
   <Window.Resources>
+    <SolidColorBrush x:Key="Ring" Color="#F2C078"/>
+    <SolidColorBrush x:Key="Track" Color="#2C364A"/>
+    <SolidColorBrush x:Key="RingWarning" Color="#F26D6D"/>
+    <SolidColorBrush x:Key="TrackWarning" Color="#57303B"/>
     <Style x:Key="FocusRing">
       <Setter Property="Control.Template">
         <Setter.Value>
@@ -52,8 +56,8 @@
       <Ellipse Margin="6" Fill="#232C3D">
         <Ellipse.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.35"/></Ellipse.Effect>
       </Ellipse>
-      <Ellipse Stroke="#2C364A" StrokeThickness="8"/>
-      <Ellipse x:Name="Ring" Stroke="#F2C078" StrokeThickness="8" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
+      <Ellipse x:Name="Track" StrokeThickness="8"/>
+      <Ellipse x:Name="Ring" StrokeThickness="8" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
         <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
       </Ellipse>
 

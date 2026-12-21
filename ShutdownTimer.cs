@@ -22,7 +22,7 @@ public class ShutdownTimer
 
     readonly TextBox minutes;
     readonly TextBlock status;
-    readonly Ellipse ring;
+    readonly Ellipse ring, track;
     readonly Button start, extend;
     readonly UIElement setup, running, actions;
     readonly DispatcherTimer timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -35,6 +35,7 @@ public class ShutdownTimer
         minutes = Find<TextBox>("Minutes");
         status = Find<TextBlock>("Status");
         ring = Find<Ellipse>("Ring");
+        track = Find<Ellipse>("Track");
         start = Find<Button>("Start");
         extend = Find<Button>("Extend30");
         setup = Find<UIElement>("Setup");
@@ -113,6 +114,10 @@ public class ShutdownTimer
         Window.Title = on ? status.Text + " until shutdown" : "Shutdown timer";
         setup.Visibility = start.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
         running.Visibility = actions.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+
+        string warning = on && SecondsLeft <= WarnSeconds ? "Warning" : "";
+        ring.Stroke = (Brush)Window.FindResource("Ring" + warning);
+        track.Stroke = (Brush)Window.FindResource("Track" + warning);
 
         // Dash lengths are measured in stroke widths; the second dash is a gap longer than the circle.
         double circle = Math.PI * (232 - ring.StrokeThickness) / ring.StrokeThickness;
