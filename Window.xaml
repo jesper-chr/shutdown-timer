@@ -1,0 +1,91 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Shutdown timer" Width="340" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#1B2230" Foreground="#EEF1F6"
+        FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="15" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="FocusRing">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate><Rectangle Margin="-4" RadiusX="18" RadiusY="18" Stroke="#EEF1F6" StrokeThickness="2"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Height" Value="48"/>
+      <Setter Property="Background" Value="#2C364A"/>
+      <Setter Property="Foreground" Value="#EEF1F6"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border CornerRadius="14" Background="{TemplateBinding Background}"/>
+              <Border x:Name="Light" CornerRadius="14" Background="White" Opacity="0"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Light" Property="Opacity" Value="0.12"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Light" Property="Opacity" Value="0.24"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#F2C078"/>
+      <Setter Property="Foreground" Value="#2B2010"/>
+    </Style>
+    <Style x:Key="Step" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+  </Window.Resources>
+
+  <StackPanel Margin="28,24,28,28">
+    <Grid Width="232" Height="232">
+      <Ellipse Margin="6" Fill="#232C3D">
+        <Ellipse.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.35"/></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Stroke="#2C364A" StrokeThickness="8"/>
+      <Ellipse x:Name="Ring" Stroke="#F2C078" StrokeThickness="8" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
+        <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
+      </Ellipse>
+
+      <StackPanel x:Name="Setup" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button x:Name="Less" Style="{StaticResource Step}" Content="&#x2212;" AutomationProperties.Name="5 minutes less"/>
+          <TextBox x:Name="Minutes" Text="60" MaxLength="4" Width="116" FontSize="46" FontWeight="Light" TextAlignment="Center"
+                   VerticalAlignment="Center" Background="Transparent" Foreground="#EEF1F6" CaretBrush="#F2C078"
+                   SelectionBrush="#F2C078" BorderThickness="0" AutomationProperties.Name="Minutes until shutdown"/>
+          <Button x:Name="More" Style="{StaticResource Step}" Content="+" AutomationProperties.Name="5 minutes more"/>
+        </StackPanel>
+        <TextBlock Text="minutes" Foreground="#A3ADC0" HorizontalAlignment="Center"/>
+      </StackPanel>
+
+      <StackPanel x:Name="Running" VerticalAlignment="Center">
+        <TextBlock x:Name="Status" FontSize="46" FontWeight="Light" HorizontalAlignment="Center"/>
+        <TextBlock Text="until shutdown" Foreground="#A3ADC0" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+
+    <Grid Margin="0,28,0,0">
+      <Button x:Name="Start" Style="{StaticResource Primary}" Content="_Start timer" IsDefault="True"/>
+      <StackPanel x:Name="Actions">
+        <TextBlock Text="Extend by" Foreground="#A3ADC0" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+        <!-- Tag = minutes to add -->
+        <UniformGrid x:Name="ExtendChoices" Rows="1" Margin="-5,0">
+          <Button x:Name="Extend15" Tag="15" Content="_15 min" Margin="5,0" AutomationProperties.Name="Extend by 15 minutes"/>
+          <Button x:Name="Extend30" Tag="30" Content="_30 min" Margin="5,0" AutomationProperties.Name="Extend by 30 minutes" Style="{StaticResource Primary}"/>
+          <Button x:Name="Extend60" Tag="60" Content="1 _hour" Margin="5,0" AutomationProperties.Name="Extend by 1 hour"/>
+        </UniformGrid>
+        <Button x:Name="Cancel" Content="_Cancel shutdown" Background="Transparent" Margin="0,10,0,-8"/>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</Window>
