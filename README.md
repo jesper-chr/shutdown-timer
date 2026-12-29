@@ -34,6 +34,16 @@ Closing the window during a countdown only minimizes it. Only **Cancel shutdown*
 
 > **Save your work first.** The shutdown closes every program without asking, so unsaved work is lost.
 
+### Wait for Claude (Windows only)
+
+If you use [Claude Code](https://code.claude.com), tick **Also wait for Claude** to keep the PC on until all your sessions and their subagents are done. The timer still runs its full time. If Claude is working when 5 minutes are left, the timer holds there, without a popup, and continues once Claude is done.
+
+- It finds sessions in Windows and in running WSL distributions, including the Code tab of the Claude desktop app. It cannot see Chat, Cowork or cloud sessions.
+- The box only appears if the `claude` command is installed in Windows or in a running WSL distribution.
+- A session that waits for your answer or permission counts as done.
+- If Claude is done but a command it started is still running, such as a dev server, the timer waits for at most 30 minutes after Claude finished.
+- If Claude cannot be checked for 10 minutes in a row, the timer continues.
+
 ## Build
 
 ### Windows
